@@ -7,10 +7,12 @@ This article **"Running GrEBI yourself"** is provided the event that you would l
 ## Prerequisites
 
 * Docker
+* 64 GB RAM
 
 ## Cloning the Repo
 
-    git clone https://github.com/EBISPOT/grebi.git
+    git clone
+ https://github.com/EBISPOT/grebi.git
 
 You should now have a folder called `grebi`. Future instructions will assume you are working from this directory, so `cd` into it:
 
@@ -77,7 +79,7 @@ We don't need to change any of these for our example, but the subgraph config fi
 
 ## Kicking it off
 
-There is a script provided to run the pipeline locally with modest hardware requirements (4 GB RAM). This script will run Nextflow in Docker (to avoid dependencies on Nextflow/Java or specific versions of them), and Nextflow will in turn start each stage of the pipeline in the same Docker engine using the [GrEBI dataload](https://github.com/EBISPOT/GrEBI/pkgs/container/grebi_dataload) image which contains everything needed by the pipeline.
+There is a script provided to run the pipeline locally with consumer hardware requirements (64 GB RAM). This script will run Nextflow in Docker (to avoid dependencies on Nextflow/Java or specific versions of them), and Nextflow will in turn start each stage of the pipeline in the same Docker engine using the [GrEBI dataload](https://github.com/EBISPOT/GrEBI/pkgs/container/grebi_dataload) image which contains everything needed by the pipeline.
 
 To run the script first set the `GREBI_SUBGRAPH` environment variable to `monarch`, which will cause the subgraph configuration to be loaded from `dataload/configs/subgraph_configs/monarch.json`. (There is no other special meaning to "monarch" in this context, so you can create more subgraph configs as required). Then run the script.
 
