@@ -84,14 +84,29 @@ To run the script first set the `GREBI_SUBGRAPH` environment variable to `monarc
     export GREBI_SUBGRAPH=monarch
     ./dataload/scripts/dataload_local.sh
 
+If it's working, you should see something like this:
 
-
-
-
-
-
-
-
-
-
-
+```
+executor >  local (5)
+[ee/aa0bb0] ingest (1)                     | 2 of 2 ✔
+[94/5d6f28] build_equiv_groups             | 1 of 1 ✔
+[92/b71473] assign_ids (1)                 | 1 of 2
+[-        ] merge_ingests                  -
+[-        ] index                          -
+[-        ] link                           -
+[-        ] merge_graph_metadata_jsons     -
+[-        ] create_compressed_blobs        -
+[-        ] create_sqlite                  -
+[-        ] prepare_neo                    -
+[-        ] create_neo_ids_csv             -
+[-        ] create_neo                     -
+[-        ] run_materialised_queries       -
+[-        ] results_to_csv                 -
+[-        ] link_results                   -
+[-        ] add…etadatas_to_graph_metadata -
+[-        ] prepare_solr                   -
+[-        ] create_solr_nodes_core         -
+[-        ] create_solr_edges_core         -
+[-        ] create_solr_autocomplete_core  -
+Plus 3 more processes waiting for tasks…
+```
