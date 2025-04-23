@@ -34,7 +34,11 @@ GrEBI's configurations are stored in the `dataload/configs` directory of the rep
 * *Datasource configs*: These configure how a specific datasource, such as the GWAS Catalog or the MONARCH KG, is loaded into GrEBI.
 * *Subgraph configs*: These configure the pipeline as a whole. Each execution of the GrEBI pipeline creates a "subgraph". The GrEBI [web application](https://wwwdev.ebi.ac.uk/kg) provides a UI and API to access multiple of these subgraphs.
 
-In this example we will be loading one subgraph consisting of one datasource (the MONARCH KG). There is already a *datasource config* for the MONARCH KG in the repository at `dataload/configs/datasource_configs/monarch.yaml`, which looks like this:
+In this example we will be loading one subgraph consisting of one datasource (the MONARCH KG).
+
+### Datasource config
+
+There is already a *datasource config* for the MONARCH KG in the repository at `dataload/configs/datasource_configs/monarch.yaml`, which looks like this:
 
 ```yaml
 name: MONARCH
@@ -57,7 +61,37 @@ The `command` blocks are shell commands to which the input file will be piped (s
 
 * `grebi_transform_jsonl` provides lots of different options to transform a JSONL file. In this case `--json-rename-field category:grebi:type` renames the `category` field of each node to `grebi:type`. The former is standard in KGX, whereas the latter is what GrEBI uses to establish labels in Neo4j. The `--json-inject-key-prefix monarch:` option adds the prefix `monarch:` to any property names which are not already prefixed.
 
-We can also find a *subgraph config* for MONARCH
+### Subgraph config
+
+We can also find a ready-made *subgraph config* in `dataload/configs/subgraph_configs/monarch.json`. This is configured to load only the above `monarch.yaml` as a datasource. It also contains lots more configuration, including:
+
+* `identifier_props[]` - Which properties should be considered identifiers? For example, `dcterms:identifier` and `skos:exactMatch` are both properties which assert an identifier for an entity. Entities with the same identifier become part of the same clique, and each clique is a single graph node in GrEBI's databases.
+
+* `additional_equivalence_groups[]` - In addition to those that share identifiers, which further groups of entities should be considered to be equivalent and therefore merged into the same clique? This is mostly used to inject equivalences for metadata properties like names and descriptions where we probably don't need more than one way to express them in the KG.
+
+* `exclude_props[]` - Which properties should be excluded from the KG completely? This can be used to exclude large values or to break overly connected edges.
+
+* `exclude_self_referential_edges[]` - Which properties should be excluded from forming self-references? GrEBI automatically creates edges for properties where a property value is the ID of a node, but this is not always helpful when the property points to the node itself (for example: all identifier properties, which are excluded automatically based on `identifier_props`).
+
+We don't need to change any of these for our example, but the subgraph config file is helpful as it contains the instructions for all of the "magic" which is performed by the pipeline.
+
+## Kicking it off
+
+There is a script provided to run the pipeline locally with modest hardware requirements (4 GB RAM). This script will run Nextflow in Docker (to avoid dependencies on Nextflow/Java or specific versions of them), and Nextflow will in turn start each stage of the pipeline in the same Docker engine using the [GrEBI dataload](https://github.com/EBISPOT/GrEBI/pkgs/container/grebi_dataload) image which contains everything needed by the pipeline.
+
+To run the script first set the `GREBI_SUBGRAPH` environment variable to `monarch`, which will cause the subgraph configuration to be loaded from `dataload/configs/subgraph_configs/monarch.json`. (There is no other special meaning to "monarch" in this context, so you can create more subgraph configs as required). Then run the script.
+
+    export GREBI_SUBGRAPH=monarch
+    ./dataload/scripts/dataload_local.sh
+
+
+
+
+
+
+
+
+
 
 
 
